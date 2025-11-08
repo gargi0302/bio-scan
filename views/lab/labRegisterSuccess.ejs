@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Successful | BioScan+</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    setTimeout(() => {
+      window.location.href = "/lab/login";
+    }, 3000);
+  </script>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-pink-50 via-white to-pink-100 text-center font-[Inter]">
+  
+  <div class="bg-white shadow-2xl rounded-2xl p-10 border border-pink-100 max-w-md w-full">
+    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" alt="Success" class="w-20 mx-auto mb-5">
+    <h1 class="text-3xl font-bold text-pink-700 mb-2">Registration Successful</h1>
+    <p class="text-gray-600 mb-6">Welcome, <span class="font-semibold text-pink-600"><%= labName %></span>!</p>
+    <p class="text-sm text-gray-500 mb-4">Redirecting you to the login page...</p>
+    <div class="w-full bg-pink-100 h-2 rounded-full overflow-hidden">
+      <div class="h-full bg-pink-600 animate-[progress_3s_linear_forwards]"></div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes progress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+  </style>
+
+</body>
+</html>

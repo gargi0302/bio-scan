@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioscan+ | Book Appointment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-blue-100 via-white to-blue-50 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-gradient-to-b from-blue-700 to-blue-800 text-white flex flex-col justify-between shadow-xl">
+    <div>
+      <div class="px-6 py-6 text-center border-b border-blue-600">
+        <a href="/dashboard" class="text-3xl font-bold tracking-tight hover:text-blue-200 transition">
+          Bioscan+
+        </a>
+      </div>
+
+      <nav class="mt-6 flex flex-col gap-2 px-4">
+        <!-- Book Appointment -->
+        <a href="/bookAppointment"
+          class="flex items-center gap-3 px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium group">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+          </svg>
+          Book Appointment
+        </a>
+
+        <!-- View Reports -->
+        <a href="/viewReport"
+          class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm font-medium group">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+          </svg>
+          View Reports
+        </a>
+
+        <!-- Upcoming Appointments -->
+        <a href="/upcomingAppointment" 
+   class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm font-medium group">
+   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+</svg>
+
+   Upcoming Appointments
+</a>
+
+        <!-- Find Nearby Doctors -->
+        <a href="/findDoctors"
+          class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm font-medium group">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+          </svg>
+          Find Nearby Doctors
+        </a>
+
+        <!-- Profile -->
+        <a href="/profile"
+          class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm font-medium group">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          My Profile
+        </a>
+      </nav>
+    </div>
+
+    <div class="px-6 py-4 border-t border-blue-600">
+      <a href="/logout"
+        class="flex items-center justify-center gap-2 bg-white text-blue-700 rounded-lg py-2 font-semibold hover:bg-blue-50 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+</svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-10 overflow-y-auto">
+  <form id="appointmentForm" class="bg-white rounded-2xl shadow-lg p-8 max-w-3xl mx-auto fade-in">
+  <input type="hidden" name="labId" value="<%= labs && labs.length > 0 ? labs[0]._id : '' %>" />
+  <input type="hidden" name="price" id="priceInput" value="0" />
+
+  <h3 class="text-xl font-semibold text-blue-700 mb-4">👤 Your Information</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+    <input type="text" class="border rounded-lg p-3 bg-gray-100" value="<%= user.name %>" disabled />
+    <input type="text" class="border rounded-lg p-3 bg-gray-100" value="<%= user.bloodgrp %>" disabled />
+    <input type="text" class="border rounded-lg p-3 bg-gray-100" value="<%= user.email %>" disabled />
+    <input type="text" class="border rounded-lg p-3 bg-gray-100" value="<%= user.phonenumber %>" disabled />
+    <input type="text" class="border rounded-lg p-3 bg-gray-100 md:col-span-2" value="<%= user.address %>" disabled />
+  </div>
+
+    <h3 class="text-xl font-semibold text-blue-700 mb-3">🧪 Select Test Type</h3>
+    <select name="testType" id="testType" class="w-full border rounded-lg p-3 mb-6 focus:ring-2 focus:ring-blue-500" required>
+      <option value="" disabled selected>Select a test</option>
+      <option value="thyroid">Thyroid Panel — ₹699</option>
+      <option value="sugar">Sugar (Glucose) Test — ₹299</option>
+      <option value="diabetes">Diabetes Profile — ₹599</option>
+      <option value="lipid">Lipid Profile — ₹499</option>
+      <option value="full-body">Full Body Checkup — ₹999</option>
+    </select>
+
+  <h3 class="text-xl font-semibold text-blue-700 mb-3">📅 Choose Appointment Date</h3>
+  <input type="date" name="appointmentDate" id="appointmentDate" class="border rounded-lg p-3 w-full mb-6 focus:ring-2 focus:ring-blue-500" min="<%= new Date().toISOString().split('T')[0] %>" required />
+
+  <h3 class="text-xl font-semibold text-blue-700 mb-3">🕓 Choose Time Slot</h3>
+  <div class="grid grid-cols-2 gap-3 mb-6">
+    <label class="flex items-center gap-2 border rounded-lg p-3 hover:bg-blue-50 cursor-pointer transition">
+      <input type="radio" name="slot" value="8-9 AM" class="accent-blue-700" required /> 8:00 – 9:00 AM
+    </label>
+    <label class="flex items-center gap-2 border rounded-lg p-3 hover:bg-blue-50 cursor-pointer transition">
+      <input type="radio" name="slot" value="9-10 AM" class="accent-blue-700" /> 9:00 – 10:00 AM
+    </label>
+    <label class="flex items-center gap-2 border rounded-lg p-3 hover:bg-blue-50 cursor-pointer transition">
+      <input type="radio" name="slot" value="10-11 AM" class="accent-blue-700" /> 10:00 – 11:00 AM
+    </label>
+    <label class="flex items-center gap-2 border rounded-lg p-3 hover:bg-blue-50 cursor-pointer transition">
+      <input type="radio" name="slot" value="5-6 PM" class="accent-blue-700" /> 5:00 – 6:00 PM
+    </label>
+  </div>
+
+  <div id="summary" class="hidden mb-6 bg-blue-50 border border-blue-200 rounded-lg p-4 fade-in">
+    <p class="font-semibold text-blue-700 mb-1">💰 Test Price: <span id="price">₹0</span></p>
+    <p class="text-sm text-blue-600">Home sample pickup from your registered address.</p>
+  </div>
+
+  <button id="bookBtn" type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white py-3 rounded-xl text-lg font-semibold transition">
+    Proceed to Payment 💳
+  </button>
+</form>
+
+  <!-- Dummy Payment Modal -->
+  <div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-xl p-8 text-center max-w-sm w-full">
+      <h2 id="modalTitle" class="text-2xl font-bold text-blue-700 mb-4">Processing Payment...</h2>
+      <div id="spinner" class="animate-spin border-4 border-blue-200 border-t-blue-700 rounded-full w-12 h-12 mx-auto mb-4"></div>
+      <p id="modalText" class="text-gray-600">Please wait a few seconds</p>
+    </div>
+  </div>
+ </main>
+  
+ <script>
+  console.log("📦 Booking script loaded");
+
+  const testType = document.getElementById('testType');
+  const priceEl = document.getElementById('price');
+  const priceInput = document.getElementById('priceInput');
+  const summary = document.getElementById('summary');
+  const modal = document.getElementById('paymentModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalText = document.getElementById('modalText');
+  const spinner = document.getElementById('spinner');
+
+  const prices = {
+    thyroid: 699,
+    sugar: 299,
+    diabetes: 599,
+    lipid: 499,
+    "full-body": 999
+  };
+
+  testType.addEventListener('change', () => {
+    const selected = testType.value;
+    if (selected && prices[selected]) {
+      priceEl.textContent = `₹${prices[selected]}`;
+      priceInput.value = prices[selected];
+      summary.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const slot = document.querySelector('input[name="slot"]:checked');
+    const test = testType.value;
+    const date = document.getElementById('appointmentDate').value;
+    const labId = document.querySelector('input[name="labId"]').value;
+    const price = priceInput.value;
+
+    if (!test || !slot || !date || !labId || !price) {
+      alert('⚠️ Please fill out all required fields.');
+      return;
+    }
+
+    const payload = {
+      testType: test,
+      slot: slot.value,
+      price: price,
+      labId: labId,
+      appointmentDate: date
+    };
+
+    console.log("📤 Sending appointment payload:", payload);
+
+    try {
+      const res = await fetch("/bookAppointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await res.json();
+      console.log("✅ Server response:", result);
+
+      if (result.success) {
+        // Optional: show modal
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modalTitle.textContent = "✅ Appointment Confirmed!";
+        modalText.innerHTML = `
+          Your appointment for <b>${testType.options[testType.selectedIndex].text}</b>
+          is scheduled for <b>${date}</b> at <b>${slot.value}</b>.<br><br>
+          Redirecting to upcoming appointments...`;
+
+        // ✅ Instant redirect after short delay
+        setTimeout(() => {
+          window.location.href = "/upcomingAppointment";
+        }, 2000);
+      } else {
+        alert("❌ Failed to book appointment.");
+        console.error(result.error);
+      }
+    } catch (err) {
+      alert("❌ Error booking appointment.");
+      console.error(err);
+    }
+  });
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioScan+ | Smart Diagnostics Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-blue-100 via-white to-blue-50 min-h-screen flex flex-col items-center justify-center px-4 py-10">
+
+  <!-- Header -->
+  <h1 class="text-4xl font-extrabold text-blue-700 mb-1 tracking-wide">BioScan<span class="text-blue-400">+</span></h1>
+  <p class="text-gray-500 mb-8 text-center max-w-lg">
+    Book your blood tests, upload reports, and get AI-powered insights with doctor suggestions all in one place.
+  </p>
+
+  <!-- Registration Form -->
+  <form id="registerForm" method="post" action="/create" class="w-full max-w-2xl bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg p-8 border border-blue-100">
+    <h2 class="text-2xl font-semibold text-blue-700 mb-6 text-center">Create Your BioScan+ Account</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <input name="name" type="text" placeholder="Full Name" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+
+      <input name="email" type="email" placeholder="Email" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+
+      <input name="password" type="password" placeholder="Password" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+
+      <input name="age" type="number" placeholder="Age" min="1" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+
+      <input name="phonenumber" type="tel" placeholder="Phone Number" maxlength="10" minlength="10" pattern="[0-9]{10}" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none md:col-span-2" />
+    </div>
+    <p id="phoneError" class="hidden text-red-500 text-sm mt-1">Please enter a valid 10-digit phone number.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+      <select name="gender" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+        <option value="" disabled selected>Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <select name="bloodgrp" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+        <option value="" disabled selected>Blood Group</option>
+        <option value="A_pos">A+</option>
+        <option value="A_neg">A-</option>
+        <option value="B_pos">B+</option>
+        <option value="B_neg">B-</option>
+        <option value="AB_pos">AB+</option>
+        <option value="AB_neg">AB-</option>
+        <option value="O_pos">O+</option>
+        <option value="O_neg">O-</option>
+      </select>
+
+      <select name="mobility" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+        <option value="" disabled selected>Mobility</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+
+      <select name="pastdiseasehistory" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+        <option value="" disabled selected>Past Disease History?</option>
+        <option value="True">Yes</option>
+        <option value="False">No</option>
+      </select>
+
+      <input name="pastdiseasedetails" type="text" placeholder="Past Disease Details (if any)"
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none md:col-span-2" />
+
+      <select name="allergies" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+        <option value="" disabled selected>Allergies?</option>
+        <option value="True">Yes</option>
+        <option value="False">No</option>
+      </select>
+
+      <input name="allergydetails" type="text" placeholder="Allergy Details (if any)"
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+
+      <select name="dietaryrestrictions" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+        <option value="" disabled selected>Dietary Restrictions?</option>
+        <option value="True">Yes</option>
+        <option value="False">No</option>
+      </select>
+
+      <!-- Address Field -->
+      <textarea name="address" placeholder="Full Address (with city & pincode)" required
+        class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none md:col-span-2 resize-none"></textarea>
+    </div>
+
+    <button type="submit"
+      class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition">
+      Create Account
+    </button>
+  </form>
+
+  <!-- Footer -->
+  <p class="text-gray-400 text-sm mt-8">made with ❤️ Gargi</p>
+
+  <!-- JS for phone validation -->
+  <script>
+    const form = document.getElementById("registerForm");
+    const phoneInput = document.querySelector("input[name='phonenumber']");
+    const phoneError = document.getElementById("phoneError");
+
+    form.addEventListener("submit", (e) => {
+      const phoneValue = phoneInput.value.trim();
+      if (!/^\d{10}$/.test(phoneValue)) {
+        e.preventDefault();
+        phoneError.classList.remove("hidden");
+        phoneInput.classList.add("border-red-500");
+      } else {
+        phoneError.classList.add("hidden");
+        phoneInput.classList.remove("border-red-500");
+      }
+    });
+  </script>
+</body>
+</html>

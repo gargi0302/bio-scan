@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Appointments | BioScan+</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-blue-100 via-white to-blue-50 min-h-screen flex">
+
+  <!-- Sidebar -->
+ <aside class="w-64 bg-gradient-to-b from-blue-700 to-blue-800 text-white flex flex-col justify-between shadow-xl">
+    <div>
+      <div class="px-6 py-6 text-center border-b border-blue-600">
+        <a href="/dashboard" class="text-3xl font-bold tracking-tight hover:text-blue-200 transition">
+          Bioscan+
+        </a>
+      </div>
+
+      <nav class="mt-6 flex flex-col gap-2 px-4">
+        <!-- Book Appointment -->
+        <a href="/bookAppointment"
+          class="flex items-center gap-3 px-4 py-2 rounded-lg bg-blue-600 text-sm font-medium group">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+          </svg>
+          Book Appointment
+        </a>
+
+        <!-- View Reports -->
+        <a href="/viewReport"
+          class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm font-medium group">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+          </svg>
+          View Reports
+        </a>
+
+        <!-- Upcoming Appointments -->
+        <a href="/upcomingAppointment" 
+   class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm font-medium group">
+   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+</svg>
+
+   Upcoming Appointments
+</a>
+
+        <!-- Find Nearby Doctors -->
+        <a href="/findDoctors"
+          class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm font-medium group">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+          </svg>
+          Find Nearby Doctors
+        </a>
+
+        <!-- Profile -->
+        <a href="/profile"
+          class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm font-medium group">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          My Profile
+        </a>
+      </nav>
+    </div>
+
+    <div class="px-6 py-4 border-t border-blue-600">
+      <a href="/logout"
+        class="flex items-center justify-center gap-2 bg-white text-blue-700 rounded-lg py-2 font-semibold hover:bg-blue-50 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+</svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-10 overflow-y-auto fade-in">
+    <header class="mb-10">
+      <h2 class="text-3xl font-bold text-blue-700">Upcoming Appointments</h2>
+      <p class="text-gray-500 mt-1">View and manage your scheduled tests with ease.</p>
+    </header>
+
+    <!-- Calendar Section -->
+    <section class="bg-white rounded-2xl shadow-md p-8 border-t-4 border-blue-400 mb-10">
+      <div class="flex justify-between items-center mb-8">
+        <h3 id="monthYear" class="text-xl font-semibold text-blue-700"></h3>
+        <div class="flex items-center gap-3">
+          <button id="prevMonth" class="px-3 py-1.5 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition">&lt;</button>
+          <button id="nextMonth" class="px-3 py-1.5 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition">&gt;</button>
+          <a href="/bookAppointment" class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+            + Book New Appointment
+          </a>
+        </div>
+      </div>
+      <div id="calendarGrid" class="grid grid-cols-7 gap-3 text-center text-gray-700"></div>
+    </section>
+
+    <!-- Appointment Details -->
+    <section id="appointmentDetails" class="hidden fade-in bg-white rounded-2xl shadow-md p-8 border-l-4 border-blue-500 mb-10">
+      <h4 id="detailTitle" class="text-2xl font-bold text-blue-700 mb-3"></h4>
+      <p class="text-gray-600 mb-1"><b>Date:</b> <span id="detailDate"></span></p>
+      <p class="text-gray-600 mb-1"><b>Lab:</b> <span id="detailLab"></span></p>
+      <p class="text-gray-600 mb-1"><b>Status:</b> <span id="detailStatus"></span></p>
+    </section>
+
+    <!-- Cards Section -->
+    <section>
+      <h3 class="text-2xl font-semibold text-blue-700 mb-6">Your Upcoming Tests</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% if (appointments.length === 0) { %>
+          <div class="col-span-full text-center bg-white rounded-2xl shadow-md p-8 border-l-4 border-blue-400">
+            <h4 class="text-xl font-semibold text-gray-700 mb-2">No appointments found</h4>
+            <p class="text-gray-500 mb-3">You don’t have any booked tests right now.</p>
+            <a href="/bookAppointment" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Book One</a>
+          </div>
+        <% } else { %>
+          <% appointments.forEach(app => { %>
+            <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border-l-4 
+              <%= app.status === 'accepted' ? 'border-green-500' : 'border-yellow-500' %> p-6">
+              <h4 class="text-xl font-bold text-blue-700 mb-2"><%= app.testType %></h4>
+              <p class="text-gray-600 mb-1"><b>Date:</b>
+                <%= new Date(app.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+              </p>
+              <p class="text-gray-600 mb-1"><b>Lab:</b> <%= app.labId?.labname || 'N/A' %></p>
+              <p class="text-gray-600 mb-1"><b>Status:</b>
+                <span class="<%= app.status === 'accepted' ? 'text-green-600' : 'text-yellow-600' %> font-medium">
+                  <%= app.status.charAt(0).toUpperCase() + app.status.slice(1) %>
+                </span>
+              </p>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const appointments = <%- JSON.stringify(appointments || []) %>;
+    const calendarGrid = document.getElementById("calendarGrid");
+    const monthYear = document.getElementById("monthYear");
+    const appointmentDetails = document.getElementById("appointmentDetails");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailDate = document.getElementById("detailDate");
+    const detailLab = document.getElementById("detailLab");
+    const detailStatus = document.getElementById("detailStatus");
+
+    let currentMonth = new Date().getMonth();
+    let currentYear = new Date().getFullYear();
+
+    function renderCalendar() {
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const monthName = new Date(currentYear, currentMonth).toLocaleString('default', { month: 'long' });
+      monthYear.textContent = `${monthName} ${currentYear}`;
+      calendarGrid.innerHTML = "";
+
+      const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      days.forEach(day => {
+        const div = document.createElement("div");
+        div.className = "font-semibold text-blue-700";
+        div.textContent = day;
+        calendarGrid.appendChild(div);
+      });
+
+      for (let i = 0; i < firstDay; i++) {
+        const emptyDiv = document.createElement("div");
+        calendarGrid.appendChild(emptyDiv);
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const div = document.createElement("div");
+        div.className = "p-3 border rounded-lg bg-gray-50 hover:bg-blue-50 cursor-pointer relative text-sm font-medium";
+        div.textContent = day;
+
+        const dateKey = new Date(currentYear, currentMonth, day).toISOString().split("T")[0];
+        const todayEvents = appointments.filter(a => new Date(a.date).toISOString().split("T")[0] === dateKey);
+
+        if (todayEvents.length > 0) {
+          const badge = document.createElement("div");
+          badge.className = "absolute top-1 right-1 bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full";
+          badge.textContent = todayEvents.length;
+          div.appendChild(badge);
+
+          div.addEventListener("click", () => {
+            const app = todayEvents[0];
+            appointmentDetails.classList.remove("hidden");
+            detailTitle.textContent = app.testType;
+            detailDate.textContent = new Date(app.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+            detailLab.textContent = app.labId?.labname || "N/A";
+            detailStatus.textContent = app.status;
+            appointmentDetails.scrollIntoView({ behavior: "smooth" });
+          });
+        }
+
+        calendarGrid.appendChild(div);
+      }
+    }
+
+    document.getElementById("nextMonth").addEventListener("click", () => {
+      currentMonth++;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      renderCalendar();
+    });
+
+    document.getElementById("prevMonth").addEventListener("click", () => {
+      currentMonth--;
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      renderCalendar();
+    });
+
+    renderCalendar();
+  </script>
+</body>
+</html>

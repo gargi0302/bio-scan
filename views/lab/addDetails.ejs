@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Labs | Add Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.4s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-blue-100 via-white to-blue-50 min-h-screen flex">
+
+  <!-- ✅ Sidebar -->
+  <aside class="w-64 bg-gradient-to-b from-blue-700 to-blue-800 text-white flex flex-col justify-between shadow-xl">
+    <div>
+      <div class="px-6 py-6 text-center border-b border-blue-600">
+        <a href="/lab/labdash" class="text-3xl font-bold tracking-tight hover:text-blue-200 transition">
+          Partner Labs
+        </a>
+      </div>
+
+      <nav class="mt-6 flex flex-col gap-2 px-4 text-sm font-medium">
+        <!-- Pending Appointments -->
+        <a href="/lab/pendingAppointments"
+           class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+               stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          Pending Appointments
+        </a>
+
+        <!-- Accepted Appointments -->
+        <a href="/lab/acceptedAppointments"
+           class="flex items-center gap-3 px-4 py-2 rounded-lg bg-blue-700 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+               stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75
+                     2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15
+                     c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08
+                     C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414
+                     c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5
+                     A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875
+                     c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125
+                     1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75
+                     m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375
+                     m-8.25-3 1.5 1.5 3-3.75" />
+          </svg>
+          Accepted Appointments
+        </a>
+
+        <!-- Feedback -->
+        <a href="/lab/feedback"
+           class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+               stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286
+                     c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3
+                     c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242
+                     m9.345-8.334a2.126 2.126 0 0 0-.476-.095
+                     48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286
+                     c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637
+                     c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3
+                     c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226
+                     c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+          </svg>
+          Feedback
+        </a>
+      </nav>
+    </div>
+
+    <!-- Logout -->
+    <div class="px-6 py-4 border-t border-blue-600">
+      <a href="/lab/logout"
+         class="flex items-center justify-center gap-2 bg-white text-blue-700 rounded-lg py-2 font-semibold hover:bg-blue-50 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7
+                   a2 2 0 012-2h6a2 2 0 012 2v1" />
+        </svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- ✅ Main Content -->
+  <main class="flex-1 p-10 overflow-y-auto">
+    <form action="/lab/addDetails/<%= appointment._id %>" method="POST"
+          class="bg-white rounded-2xl shadow-lg p-8 max-w-3xl mx-auto fade-in">
+
+      <!-- Heading -->
+      <h2 class="text-3xl font-bold text-blue-700 mb-2">🧾 Add Patient Report</h2>
+      <p class="text-gray-500 mb-6">
+        Fill in all required fields and enter the test results below.
+      </p>
+
+      <input type="hidden" name="appointmentId" value="<%= appointment._id %>">
+
+      <!-- Patient Info -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Patient Name</label>
+          <input type="text"
+                 value="<%= appointment.patientName || appointment.userId?.name || '' %>"
+                 disabled
+                 class="w-full border rounded-lg p-3 bg-gray-100">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+          <input type="text"
+                 value="<%= appointment.userId?.email || '' %>"
+                 disabled
+                 class="w-full border rounded-lg p-3 bg-gray-100">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Test Type</label>
+          <input type="text"
+                 value="<%= appointment.testType %>"
+                 disabled
+                 class="w-full border rounded-lg p-3 bg-gray-100">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Appointment Date</label>
+          <input type="text"
+                 value="<%= appointment.date ? new Date(appointment.date).toLocaleDateString('en-GB') : '' %>"
+                 disabled
+                 class="w-full border rounded-lg p-3 bg-gray-100">
+        </div>
+      </div>
+
+      <!-- Editable Patient Details -->
+      <h3 class="text-xl font-semibold text-blue-700 mb-3">👤 Patient Details</h3>
+      <div class="grid grid-cols-2 gap-5 mb-5">
+        <div>
+          <label for="age" class="block text-sm font-semibold text-gray-700 mb-2">Age</label>
+          <input type="number"
+                 name="age"
+                 id="age"
+                 value="<%= appointment.age || '' %>"
+                 required
+                 min="0"
+                 class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+        </div>
+
+        <div>
+          <label for="gender" class="block text-sm font-semibold text-gray-700 mb-2">Gender</label>
+          <select name="gender"
+                  id="gender"
+                  required
+                  class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="" disabled <%= !appointment.gender ? 'selected' : '' %>>Select</option>
+            <option value="Male" <%= appointment.gender === 'Male' ? 'selected' : '' %>>Male</option>
+            <option value="Female" <%= appointment.gender === 'Female' ? 'selected' : '' %>>Female</option>
+            <option value="Other" <%= appointment.gender === 'Other' ? 'selected' : '' %>>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <label for="contact" class="block text-sm font-semibold text-gray-700 mb-2">Contact Number</label>
+        <input type="tel"
+               name="contact"
+               id="contact"
+               value="<%= appointment.contact || '' %>"
+               required
+               pattern="[0-9]{10}"
+               class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+      </div>
+
+      <div class="mb-6">
+        <label for="address" class="block text-sm font-semibold text-gray-700 mb-2">Full Address</label>
+        <textarea name="address"
+                  id="address"
+                  required
+                  rows="3"
+                  class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"><%= appointment.address || '' %></textarea>
+      </div>
+
+      <!-- Report Fields -->
+      <h3 class="text-xl font-semibold text-blue-700 mb-3">🧪 Test Results</h3>
+      <% if ((reportFields || []).length > 0) { %>
+        <% reportFields.forEach(field => { %>
+          <div class="mb-4">
+            <label class="block text-sm font-semibold text-gray-700 mb-1">
+              <%= field.label %> (<%= field.unit %>)
+            </label>
+            <input type="number"
+                   step="any"
+                   name="<%= field.name %>"
+                   required
+                   class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none"
+                   placeholder="Normal: <%= field.min %> – <%= field.max %> <%= field.unit %>">
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-gray-500">No report fields available for this test type.</p>
+      <% } %>
+
+      <!-- Submit Button -->
+      <button type="submit"
+              class="w-full py-3 mt-6 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+             stroke-width="1.5" stroke="currentColor" class="size-6">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5
+                   A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3
+                   m0 0h-5.25M21 3v5.25" />
+        </svg>
+        Generate Report
+      </button>
+    </form>
+  </main>
+</body>
+</html>

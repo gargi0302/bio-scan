@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Labs | BioScan+</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+     body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-blue-100 via-white to-blue-50 h-screen overflow-hidden flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-gradient-to-b from-blue-700 to-blue-800 text-white flex flex-col justify-between shadow-xl">
+    <div>
+      <div class="px-6 py-6 text-center border-b border-blue-600">
+        <a href="/lab/labdash" class="text-3xl font-bold tracking-tight hover:text-blue-200 transition">
+          Partner Labs
+        </a>
+      </div>
+
+      <nav class="mt-6 flex flex-col gap-2 px-4 text-sm font-medium">
+        <a href="/lab/pendingAppointments" class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            Pending Appointments
+        </a>
+        <a href="/lab/acceptedAppointments" class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3 1.5 1.5 3-3.75" />
+            </svg>
+          Accepted Appointments
+        </a>
+        <a href="/lab/feedback" class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+            </svg>
+          Feedback
+        </a>
+        
+      </nav>
+    </div>
+
+    <div class="px-6 py-4 border-t border-blue-600">
+      <a href="/logout"
+         class="flex items-center justify-center gap-2 bg-white text-blue-700 rounded-lg py-2 font-semibold hover:bg-blue-50 transition">
+         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1" />
+        </svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-10 overflow-y-auto">
+    <!-- Header -->
+    <header class="flex justify-between items-center mb-10">
+      <div>
+        <h2 class="text-3xl font-bold text-blue-700">
+         Welcome Back, <%= labname %> <span>👋</span>
+        </h2>
+
+        <p class="text-gray-500 mt-1">Here’s your latest performance overview</p>
+      </div>
+      
+    </header>
+
+    <!-- Stats Section -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      <div class="bg-white shadow-md rounded-2xl p-6 border-t-4 border-blue-400 hover:shadow-lg transition">
+        <h3 class="text-gray-500 text-sm">Total Tests Conducted</h3>
+        <p class="text-3xl font-bold text-gray-800 mt-2"><%= total || 0 %></p>
+      </div>
+
+      <div class="bg-white shadow-md rounded-2xl p-6 border-t-4 border-indigo-400 hover:shadow-lg transition">
+        <h3 class="text-gray-500 text-sm">Pending Appointments</h3>
+        <p class="text-3xl font-bold text-gray-800 mt-2"><%= pending || 0 %></p>
+      </div>
+
+      <div class="bg-white shadow-md rounded-2xl p-6 border-t-4 border-cyan-400 hover:shadow-lg transition">
+        <h3 class="text-gray-500 text-sm">Ongoing Tests</h3>
+        <p class="text-3xl font-bold text-gray-800 mt-2"><%= confirmed || 0 %></p>
+      </div>
+
+      <div class="bg-white shadow-md rounded-2xl p-6 border-t-4 border-green-400 hover:shadow-lg transition">
+        <h3 class="text-gray-500 text-sm">Completed Reports</h3>
+        <p class="text-3xl font-bold text-gray-800 mt-2"><%= completed || 0 %></p>
+      </div>
+    </section>
+
+    
+
+    <!-- Motivational Footer -->
+    <section
+      class="relative bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 text-white py-10 px-10 rounded-3xl text-center shadow-2xl overflow-hidden mt-8">
+      <div class="relative z-10">
+        <h3 class="text-2xl font-bold mb-3">Keep Up the Great Work! 💪</h3>
+        <p class="text-blue-100 text-lg mb-6 max-w-2xl mx-auto">
+          Your dedication helps patients get faster and more accurate results every day.
+        </p>
+        <a href="/lab/analytics" class="bg-white text-blue-700 px-6 py-2 rounded-lg font-semibold hover:bg-blue-50 transition">
+          View Analytics
+        </a>
+      </div>
+
+      <div class="absolute top-0 left-0 w-40 h-40 bg-white opacity-10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 w-60 h-60 bg-white opacity-10 rounded-full blur-3xl"></div>
+    </section>
+  </main>
+
+</body>
+</html>

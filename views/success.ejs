@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Successful 🎉</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Automatically redirect to login after 3 seconds
+    setTimeout(() => {
+      window.location.href = "/login";
+    }, 3000);
+  </script>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-100 via-white to-blue-50 text-center">
+  
+  <div class="bg-white shadow-xl rounded-2xl p-10 border border-blue-100 max-w-md w-full">
+    <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Success" class="w-20 mx-auto mb-4">
+    <h1 class="text-2xl font-bold text-blue-700 mb-2">Registration Successful!</h1>
+    <p class="text-gray-600 mb-6">Welcome, <span class="font-semibold text-blue-600"><%= name %></span> 🎉</p>
+    <p class="text-sm text-gray-500 mb-4">Redirecting you to login page...</p>
+    <div class="w-full bg-blue-100 h-2 rounded-full overflow-hidden">
+      <div class="h-full bg-blue-600 animate-[progress_3s_linear_forwards]"></div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes progress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+  </style>
+
+</body>
+</html>
